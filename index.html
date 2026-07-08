@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Login & Welcome Page</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #040814;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(30, 70, 140, 0.15) 0%, transparent 50%);
+            filter: blur(15px);
+            animation: panMotion 10s linear infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes panMotion {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 5%) scale(1.2); }
+        }
+
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 400px;
+            padding: 40px;
+            background: rgba(15, 20, 35, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        
+        .fade-out {
+            animation: fadeOut 0.5s ease-in forwards;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        
+        .shake {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.9); visibility: hidden; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        
+        .login-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-bottom: 1px solid #444;
+            outline: none;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            font-size: 16px;
+            color: #666;
+            pointer-events: none;
+            transition: 0.3s ease-out;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -20px;
+            font-size: 14px;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .input-group input:focus {
+            border-bottom: 1px solid #4a90e2;
+            box-shadow: 0 1px 0 0 #4a90e2;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            background: #1e3c72;
+            color: #fff;
+            font-size: 16px;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(42, 82, 152, 0.6);
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px;
+            color: #f87171; 
+        }
+
+        
+        .welcome-section {
+            display: none; 
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.2em;
+            color: #4ade80; 
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2em;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .student-name {
+            display: block;
+            font-size: 1.5em;
+            color: #fff;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="container fade-in-up" id="loginBox">
+        <div class="login-section" id="loginSection">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" required autocomplete="off">
+                    <label>Username</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn">Sign In</button>
+                <p id="message"></p>
+            </form>
+        </div>
+
+        
+        <div class="welcome-section" id="welcomeSection">
+            <h1>✅ เข้าสู่ระบบสำเร็จ</h1>
+            <p>สวัสดี</p>
+            <span class="student-name">นาย วงศกร พึ่งเกษม<br>เลขที่ 15</span>
+        </div>
+    </div>
+
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const messageEl = document.getElementById('message');
+            
+            const loginBox = document.getElementById('loginBox');
+            const loginSection = document.getElementById('loginSection');
+            const welcomeSection = document.getElementById('welcomeSection');
+
+           
+            loginBox.classList.remove('shake');
+            messageEl.textContent = '';
+            
+            setTimeout(() => {
+                
+                if (user === 'admin' && pass === '123456') {
+                    
+                    
+                    loginSection.classList.add('fade-out');
+                    
+                    
+                    setTimeout(() => {
+                        
+                        loginSection.style.display = 'none';
+                        
+                        
+                        welcomeSection.style.display = 'block';
+                        welcomeSection.classList.add('fade-in');
+                        
+                        
+                        loginBox.style.boxShadow = '0 20px 50px rgba(74, 222, 128, 0.2)';
+                    }, 500);
+
+                } else {
+                    
+                    messageEl.textContent = '❌ Invalid Username or Password!';
+                    loginBox.classList.add('shake');
+                }
+            }, 50);
+        });
+    </script>
+</body>
+</html>
